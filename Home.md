@@ -15,24 +15,24 @@ ex)
 	    public void insertUser(HashMap<String, Object> map);
     }
 
-public class UserDaoImpl implements UserDao {
-	@Override
-	public void insertUser(HashMap<String, Object> map) {
-		// TODO Auto-generated method stub
-		sqlSession.insert(PATH + "insertUser", map);
-	}
-}
-@Service
-public class UserServiceImpl implements UserService{
-	@Autowired
-	private UserDao userDao;
-	@Override
-	public void insertUser(HashMap<String, Object> map) {
-		// TODO Auto-generated method stub
-		userDao.insertUser(map); 
+    public class UserDaoImpl implements UserDao {
+	    @Override
+	    public void insertUser(HashMap<String, Object> map) {
+		    // TODO Auto-generated method stub
+		    sqlSession.insert(PATH + "insertUser", map);
+	    }
+    }
+    @Service
+    public class UserServiceImpl implements UserService{
+	    @Autowired
+	    private UserDao userDao;
+	    @Override
+	    public void insertUser(HashMap<String, Object> map) {
+		    // TODO Auto-generated method stub
+		    userDao.insertUser(map); 
 		
-	}
-}
+	    }
+    }
 
 ※UserServiceImpl에서 UserDao의 insertUser()메소드를 호출하면 UserDaoImpl에 선언된 insertUser()메소드의 내용이 실행됨. 
 주요 요소
@@ -45,33 +45,12 @@ Controller
 Mapper 
 비즈니스 도메인 별 실제 쿼리 저장 (※각 id와 DAO 메소드명이 같아야함.)
 
-Spring MVC
- 
-1.	프론트 컨트롤러 Dispatch Servlet는 모든 요청을 가로챔
-2.	Dispatch Servlet 는 xml 파일에서 매핑된 핸들러들의 정보 얻음
-3.	요청을 Controller로 포워드
-4.	Dispatcher Servlet은 xml파일에서 Controller 에서 처리된 결과를 보여줄 View를 결정하는 View Resolver를 체크
-5.	특정 View 컴포넌트를 호출
+
 MyBatis
 정의
 	객체지향 언어인 자바의 관계형 데이터 베이스 프로그래밍을 좀 더 쉽게 할 수 있도록 도와주는 개발 프레임 워크. 
 	개발자가 지정한 SQL, 저장프로시저 그리고 몇가지 고급 매핑을 지원하는 퍼시스턴스 프레임워크.
 	기존의 JDBC를 이용하여 프로그래밍하는 방식은 프로그램 소스 안에 SQL문을 작성하였지만, MyBatis를 이용하면 SQL문을 프로그램에서 분리하여 XML 파일에 별도로 작성.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 개발환경 구축
