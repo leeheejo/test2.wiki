@@ -35,6 +35,8 @@ ex)
     }
 
 ※UserServiceImpl에서 UserDao의 insertUser()메소드를 호출하면 UserDaoImpl에 선언된 insertUser()메소드의 내용이 실행됨. 
+
+
 주요 요소
 DAO
 Serive에 의해 호출되어 쿼리를 담당하는 SqlClientTemplete 객체를 Spring으로부터 주입받아 SqlMapClientTemplet 객체에 쿼리 수행을 위임하고 처리결과를 Service에 반환. 
