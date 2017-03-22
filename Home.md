@@ -89,6 +89,7 @@ File > New > Sprig Legacy Progect > Spring MVC Project 로 프로젝트 생성
 ###  maven에 dependency 설정
 
 pom.xml (의존 라이브러리 관리 xml)  dependencies 안에 아래 추가 
+
 		<!-- db 연결 관련 -->
 		<!-- spring-jdbc -->
 		<dependency>
