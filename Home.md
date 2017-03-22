@@ -11,9 +11,9 @@ DI(Dependency Injection)
 각 계층 사이, 각 클래스 사이에 필요로 하는 의존 관계를 컨테이너가 자동으로 연결. 
 ex)  
 
-`public interface UserDao {`
-	`public void insertUser(HashMap<String, Object> map);`
-`}`
+`public interface UserDao {
+	public void insertUser(HashMap<String, Object> map);
+}
 
 public class UserDaoImpl implements UserDao {
 	@Override
@@ -32,7 +32,7 @@ public class UserServiceImpl implements UserService{
 		userDao.insertUser(map); 
 		
 	}
-} 
+} `
 
 ※UserServiceImpl에서 UserDao의 insertUser()메소드를 호출하면 UserDaoImpl에 선언된 insertUser()메소드의 내용이 실행됨. 
 주요 요소
