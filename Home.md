@@ -10,29 +10,30 @@ IOC (Inversion of Control)
 DI(Dependency Injection)
 각 계층 사이, 각 클래스 사이에 필요로 하는 의존 관계를 컨테이너가 자동으로 연결. 
 ex)  
-`@Repository(value="User")`
+
 `public interface UserDao {`
 	`public void insertUser(HashMap<String, Object> map);`
 `}`
-`@Repository`
-`public class UserDaoImpl implements UserDao {`
-	`@Override`
-	`public void insertUser(HashMap<String, Object> map) {`
-		`// TODO Auto-generated method stub`
-		`sqlSession.insert(PATH + "insertUser", map);`
-	`}`
-`}`
-`@Service`
-`public class UserServiceImpl implements UserService{`
-	`@Autowired`
-	`private UserDao userDao;`
-	`@Override`
-	`public void insertUser(HashMap<String, Object> map) {`
-		`// TODO Auto-generated method stub`
-		`userDao.insertUser(map); `
+
+public class UserDaoImpl implements UserDao {
+	@Override
+	public void insertUser(HashMap<String, Object> map) {
+		// TODO Auto-generated method stub
+		sqlSession.insert(PATH + "insertUser", map);
+	}
+}
+@Service
+public class UserServiceImpl implements UserService{
+	@Autowired
+	private UserDao userDao;
+	@Override
+	public void insertUser(HashMap<String, Object> map) {
+		// TODO Auto-generated method stub
+		userDao.insertUser(map); 
 		
-	`}`
-`} `
+	}
+} 
+
 ※UserServiceImpl에서 UserDao의 insertUser()메소드를 호출하면 UserDaoImpl에 선언된 insertUser()메소드의 내용이 실행됨. 
 주요 요소
 DAO
